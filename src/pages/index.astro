@@ -1,36 +1,22 @@
-<!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Tarjetas de versículos · Crea imágenes de versículos bíblicos gratis</title>
-    <meta name="description" content="Busca la cita, elige un estilo y descarga una tarjeta del versículo lista para WhatsApp o Instagram. Gratis, sin registro, con NTV, RVR1960, LBLA y más de 1.500 traducciones." />
-    <meta name="keywords" content="versículos bíblicos, imágenes de versículos, tarjetas cristianas, versículo del día, Biblia, NTV, Reina-Valera 1960, LBLA, WhatsApp" />
-    <meta name="theme-color" content="#f4f4f2" />
-    <meta name="robots" content="index, follow" />
-    <meta name="author" content="Tarjetas de versículos" />
-    <link rel="canonical" href="https://tarjetasdeversiculos.com/" />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
+---
+import Base from "../layouts/Base.astro";
+import "../styles/base.css";
+import "../styles/landing.css";
+---
 
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Tarjetas de versículos" />
-    <meta property="og:locale" content="es_LA" />
-    <meta property="og:url" content="https://tarjetasdeversiculos.com/" />
-    <meta property="og:title" content="Versículos que se ven bien · Tarjetas de versículos" />
-    <meta property="og:description" content="Busca la cita, elige un estilo y descarga. Gratis y sin registro." />
-    <meta property="og:image" content="https://tarjetasdeversiculos.com/assets/img/og.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Tarjetas de versículos: versículos que se ven bien" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Versículos que se ven bien · Tarjetas de versículos" />
-    <meta name="twitter:description" content="Busca la cita, elige un estilo y descarga. Gratis y sin registro." />
-    <meta name="twitter:image" content="https://tarjetasdeversiculos.com/assets/img/og.png" />
-    <script type="application/ld+json">
+<Base
+  title="Tarjetas de versículos · Crea imágenes de versículos bíblicos gratis"
+  description="Busca la cita, elige un estilo y descarga una tarjeta del versículo lista para WhatsApp o Instagram. Gratis, sin registro, con NTV, RVR1960, LBLA y más de 1.500 traducciones."
+  keywords="versículos bíblicos, imágenes de versículos, tarjetas cristianas, versículo del día, Biblia, NTV, Reina-Valera 1960, LBLA, WhatsApp"
+  ogTitle="Versículos que se ven bien · Tarjetas de versículos"
+  ogDescription="Busca la cita, elige un estilo y descarga. Gratis y sin registro."
+  path="/"
+  bodyClass="landing"
+>
+  <Fragment slot="head">
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap" />
+    <script type="application/ld+json" is:inline>
       {
         "@context": "https://schema.org",
         "@type": "WebApplication",
@@ -44,20 +30,11 @@
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
       }
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://images.unsplash.com" />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap"
-    />
-    <link rel="stylesheet" href="assets/css/base.css" />
-    <link rel="stylesheet" href="assets/css/landing.css" />
-  </head>
-  <body class="landing">
+  </Fragment>
+
     <!-- Nav -->
     <header class="nav">
-      <a class="brand" href="index.html" aria-label="Tarjetas de versículos, inicio">
+      <a class="brand" href="/" aria-label="Tarjetas de versículos, inicio">
         <span class="brand-tile" aria-hidden="true"><span class="glyph">“</span><span class="line"></span></span>
         <span class="wordmark"><b>Tarjetas</b><i>de versículos</i></span>
       </a>
@@ -285,7 +262,7 @@
     <footer class="footer">
       <div class="footer-top">
         <div class="footer-about">
-          <a class="brand" href="index.html" aria-label="Tarjetas de versículos, inicio">
+          <a class="brand" href="/" aria-label="Tarjetas de versículos, inicio">
             <span class="brand-tile" aria-hidden="true"><span class="glyph">“</span><span class="line"></span></span>
             <span class="wordmark"><b>Tarjetas</b><i>de versículos</i></span>
           </a>
@@ -332,8 +309,8 @@
         <p class="footer-copy">© <span data-year>2026</span> Tarjetas de versículos</p>
       </div>
     </footer>
-
-    <script src="assets/js/icons.js"></script>
-    <script src="assets/js/landing.js"></script>
-  </body>
-</html>
+  <script>
+    import "../scripts/icons.js";
+    import "../scripts/landing.js";
+  </script>
+</Base>

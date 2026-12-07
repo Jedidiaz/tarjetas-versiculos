@@ -1,0 +1,9 @@
+node_modules
+dist
+.astro
+.git
+.claude
+.DS_Store
+Dockerfile
+.dockerignore
+README.md
