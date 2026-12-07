@@ -3,6 +3,7 @@ import { defineConfig } from "astro/config";
 
 export default defineConfig({
   site: "https://tarjetasdeversiculos.com",
-  // Mantiene /app.html (enlaces, landing y ?q= lo usan)
+  // Genera crear.html; nginx lo sirve como /crear (URLs sin barra final)
   build: { format: "file" },
+  trailingSlash: "never",
 });

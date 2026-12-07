@@ -3,7 +3,7 @@
   "short_name": "Versículos",
   "description": "Crea tarjetas minimalistas de versículos bíblicos y compártelas.",
   "lang": "es",
-  "start_url": "/app.html",
+  "start_url": "/crear",
   "scope": "/",
   "display": "standalone",
   "background_color": "#f4f4f2",

@@ -64,7 +64,7 @@
       e.preventDefault();
       var input = $("input", form);
       var q = input.value.trim() || input.dataset.current || "Salmos 23";
-      location.href = "app.html?q=" + encodeURIComponent(q);
+      location.href = "/crear?q=" + encodeURIComponent(q);
     });
   });
 

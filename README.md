@@ -5,7 +5,7 @@ Crea tarjetas minimalistas de versículos bíblicos y descárgalas como PNG o c�
 Sitio estático hecho con [Astro](https://astro.build):
 
 - `src/pages/index.astro`: landing
-- `src/pages/app.astro`: editor
+- `src/pages/crear.astro`: editor (`/crear`)
 - `src/layouts/Base.astro`: `<head>` común (SEO, Open Graph, favicon)
 - `src/scripts/`: lógica del editor (canvas, API bíblica) y animaciones de la landing
 - `src/styles/`: estilos

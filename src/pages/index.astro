@@ -38,7 +38,7 @@ import "../styles/landing.css";
         <span class="brand-tile" aria-hidden="true"><span class="glyph">“</span><span class="line"></span></span>
         <span class="wordmark"><b>Tarjetas</b><i>de versículos</i></span>
       </a>
-      <a class="nav-cta" href="app.html">Crear tarjeta</a>
+      <a class="nav-cta" href="/crear">Crear tarjeta</a>
     </header>
 
     <main>
@@ -49,7 +49,7 @@ import "../styles/landing.css";
           <span class="headline-2 rise" style="--i: 1"><span>se</span><em>ven bien.</em></span>
         </h1>
         <p class="subhead rise" style="--i: 2">Busca la cita, elige un estilo y descarga. Listo en 30 segundos.</p>
-        <form class="pill-search rise" style="--i: 3" action="app.html" method="get" data-search>
+        <form class="pill-search rise" style="--i: 3" action="/crear" method="get" data-search>
           <span data-icon="search" data-size="18"></span>
           <label class="sr-only" for="heroQ">Escribe una cita bíblica</label>
           <input id="heroQ" name="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="Prueba “Salmos 23”" data-typewriter />
@@ -249,7 +249,7 @@ import "../styles/landing.css";
       <!-- 5 · Cierre -->
       <section class="cta" id="cta">
         <h2 class="cta-title reveal">Tu primera tarjeta, ahora.</h2>
-        <form class="pill-search reveal" style="--d: 80ms" action="app.html" method="get" data-search>
+        <form class="pill-search reveal" style="--d: 80ms" action="/crear" method="get" data-search>
           <span data-icon="search" data-size="18"></span>
           <label class="sr-only" for="ctaQ">Escribe una cita bíblica</label>
           <input id="ctaQ" name="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="Prueba “Salmos 23”" data-typewriter />
@@ -274,17 +274,17 @@ import "../styles/landing.css";
           <div class="footer-col">
             <h3>Crear</h3>
             <ul>
-              <li><a href="app.html">Nueva tarjeta</a></li>
-              <li><a href="app.html?view=series">Series</a></li>
-              <li><a href="app.html?view=favoritos">Favoritos</a></li>
+              <li><a href="/crear">Nueva tarjeta</a></li>
+              <li><a href="/crear?view=series">Series</a></li>
+              <li><a href="/crear?view=favoritos">Favoritos</a></li>
             </ul>
           </div>
           <div class="footer-col">
             <h3>Versiones</h3>
             <ul>
-              <li><a href="app.html?q=Juan%203%3A16">NTV</a></li>
-              <li><a href="app.html?q=Salmos%2023">RVR1960</a></li>
-              <li><a href="app.html?q=Filipenses%204%3A13">LBLA</a></li>
+              <li><a href="/crear?q=Juan%203%3A16">NTV</a></li>
+              <li><a href="/crear?q=Salmos%2023">RVR1960</a></li>
+              <li><a href="/crear?q=Filipenses%204%3A13">LBLA</a></li>
               <li class="footer-more">y más de 1.500 traducciones</li>
             </ul>
           </div>
