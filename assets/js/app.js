@@ -93,6 +93,7 @@
     fontValue: $("#fontValue"),
     radius: $("#radius"),
     radiusHint: $("#radiusHint"),
+    radiusNote: $("#radiusNote"),
     panel: $("#panel"),
     toasts: $("#toasts"),
     photoInput: $("#photoInput"),
@@ -242,6 +243,7 @@
     el.radius.value = prefs.radius;
     el.radius.style.setProperty("--p", (prefs.radius / 48) * 100 + "%");
     el.radiusHint.textContent = prefs.radius + " px";
+    el.radiusNote.hidden = !prefs.radius;
     el.numbers.checked = prefs.numbers;
     el.showVersion.checked = prefs.showVersion;
 
@@ -1053,9 +1055,13 @@
   }
 
   /* ---------- Exportación ---------- */
-  function exportBlob(fmt) {
+  /* square: WhatsApp y similares convierten a JPG y rellenan las esquinas
+     transparentes de blanco, así que al copiar o compartir se exporta recta. */
+  function exportBlob(fmt, square) {
     var c = document.createElement("canvas");
-    TV.drawCard(c, cardOptions(fmt));
+    var o = cardOptions(fmt);
+    if (square) o.radius = 0;
+    TV.drawCard(c, o);
     return new Promise(function (res, rej) {
       try {
         c.toBlob(function (b) {
@@ -1097,7 +1103,7 @@
     },
     copyImage: function () {
       if (!navigator.clipboard || !window.ClipboardItem) return toast("Tu navegador no permite copiar imágenes");
-      var p = exportBlob();
+      var p = exportBlob(null, true);
       navigator.clipboard.write([new ClipboardItem({ "image/png": p })]).then(
         function () {
           toast("Imagen copiada");
@@ -1120,7 +1126,7 @@
       );
     },
     share: function () {
-      exportBlob().then(function (b) {
+      exportBlob(null, true).then(function (b) {
         var file = new File([b], fileName(), { type: "image/png" });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           navigator.share({ files: [file], text: citation() }).then(saveHistory, function () {});

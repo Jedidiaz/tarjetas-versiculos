@@ -1590,3 +1590,10 @@ input[type="range"]:focus-visible::-webkit-slider-thumb {
     padding: 0 8px;
   }
 }
+
+.radius-note {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+}

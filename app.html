@@ -3,9 +3,32 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Crear tarjeta · Tarjetas de versículos</title>
-    <meta name="description" content="Busca un versículo, elige un estilo y descarga una tarjeta lista para compartir." />
+    <title>Crear tarjeta de versículo · Tarjetas de versículos</title>
+    <meta name="description" content="Escribe la cita, elige plantilla, color y formato (post, historia o 16:9) y descarga la imagen del versículo en PNG. Gratis y sin registro." />
     <meta name="theme-color" content="#f4f4f2" />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Tarjetas de versículos" />
+    <link rel="canonical" href="https://tarjetasdeversiculos.com/app.html" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Tarjetas de versículos" />
+    <meta property="og:locale" content="es_LA" />
+    <meta property="og:url" content="https://tarjetasdeversiculos.com/app.html" />
+    <meta property="og:title" content="Crear tarjeta de versículo · Tarjetas de versículos" />
+    <meta property="og:description" content="Escribe la cita, elige plantilla, color y formato (post, historia o 16:9) y descarga la imagen del versículo en PNG. Gratis y sin registro." />
+    <meta property="og:image" content="https://tarjetasdeversiculos.com/assets/img/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Tarjetas de versículos: versículos que se ven bien" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Crear tarjeta de versículo · Tarjetas de versículos" />
+    <meta name="twitter:description" content="Escribe la cita, elige plantilla, color y formato (post, historia o 16:9) y descarga la imagen del versículo en PNG. Gratis y sin registro." />
+    <meta name="twitter:image" content="https://tarjetasdeversiculos.com/assets/img/og.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://bible.helloao.org" crossorigin />
@@ -216,6 +239,7 @@
                 <input type="range" id="radius" min="0" max="48" step="1" aria-label="Redondeo de bordes" />
                 <span data-icon="rounded" data-size="14"></span>
               </div>
+              <p class="radius-note" id="radiusNote" hidden>Las esquinas redondas solo se conservan al descargar. Al copiar o compartir se envía recta, porque WhatsApp no admite transparencia.</p>
             </div>
           </div>
 
