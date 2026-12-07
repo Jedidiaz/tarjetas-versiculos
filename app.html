@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Crear tarjeta · Tarjetas de versículos</title>
+    <meta name="description" content="Busca un versículo, elige un estilo y descarga una tarjeta lista para compartir." />
+    <meta name="theme-color" content="#f4f4f2" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://bible.helloao.org" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
+    />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/app.css" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("tv.theme");
+          if (t === "dark" || (!t && matchMedia("(prefers-color-scheme: dark)").matches))
+            document.documentElement.dataset.theme = "dark";
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <!-- Encabezado escritorio -->
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Tarjetas de versículos, inicio">
+        <span class="brand-tile" aria-hidden="true"><span class="glyph">“</span><span class="line"></span></span>
+        <span class="wordmark"><b>Tarjetas</b><i>de versículos</i></span>
+      </a>
+      <nav class="tabs" aria-label="Secciones">
+        <button class="tab is-active" data-view="crear" aria-current="page">Crear</button>
+        <button class="tab" data-view="series">Series <span class="badge">Nuevo</span></button>
+        <button class="tab" data-view="favoritos">Favoritos</button>
+      </nav>
+      <div class="top-right">
+        <button class="vod" id="vod" type="button">
+          <span class="vod-icon" data-icon="sun" data-size="13"></span>
+          <span class="vod-text"><span class="vod-label">Versículo del día</span><span class="vod-ref" id="vodRef">Isaías 41:10</span></span>
+        </button>
+        <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="Cambiar a modo oscuro" data-icon="moon" data-size="17"></button>
+      </div>
+    </header>
+
+    <!-- Encabezado móvil -->
+    <header class="m-header">
+      <a class="m-brand" href="index.html">Tarjetas de versículos</a>
+      <div class="m-header-actions">
+        <button class="icon-btn m-history" id="mHistory" type="button" aria-label="Tarjetas recientes" data-icon="history" data-size="20"></button>
+      </div>
+    </header>
+
+    <main class="layout" id="viewCrear">
+      <!-- Vista previa -->
+      <section class="stage" aria-label="Vista previa">
+        <p class="meta" id="meta">Cuadrado · 1080 × 1080</p>
+        <div class="card-wrap" id="cardWrap">
+          <canvas id="card" role="img" aria-label="Vista previa de la tarjeta"></canvas>
+          <div class="card-loading" id="cardLoading" hidden><span data-icon="loader" data-size="22" class="spin"></span></div>
+        </div>
+        <p class="notice warn" id="tooLong" hidden>
+          <span data-icon="warn" data-size="16"></span>
+          <span>El texto es muy largo para este formato: prueba Historia o menos versículos.</span>
+        </p>
+        <div class="m-formats chips" data-formats></div>
+        <div class="actions">
+          <button class="btn btn-primary" data-act="download" type="button"><span data-icon="download" data-size="18"></span>Descargar PNG</button>
+          <button class="btn btn-ghost" data-act="copyImage" type="button"><span data-icon="image" data-size="18"></span>Copiar imagen</button>
+          <button class="btn btn-ghost" data-act="copyText" type="button"><span data-icon="type" data-size="18"></span>Copiar texto</button>
+        </div>
+        <p class="credits">
+          Texto: <a href="https://bible.helloao.org/docs/" target="_blank" rel="noopener">Free Use Bible API (AO Lab)</a> · Versiones de dominio público y licencia abierta
+        </p>
+      </section>
+
+      <!-- Controles -->
+      <aside class="panel" id="panel" aria-label="Controles">
+        <section class="sec sec-pasaje">
+          <h2 class="eyebrow">Pasaje</h2>
+
+          <div class="search" id="search">
+            <div class="field search-field" id="searchField">
+              <span class="field-icon" data-icon="search" data-size="18"></span>
+              <input
+                id="q"
+                type="text"
+                inputmode="search"
+                enterkeyhint="go"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                placeholder="Juan 3:16"
+                aria-label="Buscar cita"
+                role="combobox"
+                aria-expanded="false"
+                aria-controls="acList"
+                aria-autocomplete="list"
+              />
+              <span class="ghost" id="ghost" aria-hidden="true"></span>
+              <span class="status" id="qStatus" aria-hidden="true"></span>
+              <kbd class="kbd d-only">/</kbd>
+              <button class="icon-btn-sm d-only" id="shuffle" type="button" aria-label="Versículo al azar" data-icon="shuffle" data-size="18"></button>
+              <span class="vtag m-only" id="vtag">R09</span>
+            </div>
+            <div class="ac" id="ac" hidden><div id="acList" role="listbox"></div></div>
+          </div>
+
+          <p class="msg" id="qMsg" hidden></p>
+          <div class="banner" id="netError" hidden>
+            <span data-icon="wifiOff" data-size="18"></span>
+            <span class="banner-text">No se pudo conectar con bible.helloao.org</span>
+            <button class="retry" id="retry" type="button">Reintentar</button>
+          </div>
+
+          <div class="row2 m-more">
+            <label class="select">
+              <span class="select-cap">Idioma</span>
+              <span class="select-val"><select id="lang" aria-label="Idioma"></select><span data-icon="chevron" data-size="14"></span></span>
+            </label>
+            <label class="select">
+              <span class="select-cap">Versión</span>
+              <span class="select-val"><select id="version" aria-label="Versión"></select><span data-icon="chevron" data-size="14"></span></span>
+            </label>
+          </div>
+
+          <button class="manual-toggle m-more" id="manualToggle" type="button" aria-expanded="false" aria-controls="manual">
+            <span data-icon="sliders" data-size="14"></span>Elegir libro, capítulo y versículos
+          </button>
+          <div class="manual m-more" id="manual" hidden>
+            <label class="select wide">
+              <span class="select-cap">Libro</span>
+              <span class="select-val"><select id="mBook" aria-label="Libro"></select><span data-icon="chevron" data-size="14"></span></span>
+            </label>
+            <div class="row3">
+              <label class="select">
+                <span class="select-cap">Capítulo</span>
+                <span class="select-val"><select id="mCh" aria-label="Capítulo"></select><span data-icon="chevron" data-size="14"></span></span>
+              </label>
+              <label class="select">
+                <span class="select-cap">Desde</span>
+                <span class="select-val"><select id="mFrom" aria-label="Desde el versículo"></select><span data-icon="chevron" data-size="14"></span></span>
+              </label>
+              <label class="select">
+                <span class="select-cap">Hasta</span>
+                <span class="select-val"><select id="mTo" aria-label="Hasta el versículo"></select><span data-icon="chevron" data-size="14"></span></span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <section class="sec sec-texto">
+          <h2 class="eyebrow">Texto</h2>
+          <div class="textarea-wrap m-more">
+            <textarea id="text" rows="4" aria-label="Texto del versículo"></textarea>
+            <div class="skeleton" id="textSkeleton" hidden><i></i><i></i><i></i></div>
+          </div>
+          <div class="toggles m-more">
+            <label class="toggle"><span>Números de versículo</span><input type="checkbox" id="numbers" role="switch" /><i aria-hidden="true"></i></label>
+            <label class="toggle"><span>Versión en la cita</span><input type="checkbox" id="showVersion" role="switch" /><i aria-hidden="true"></i></label>
+          </div>
+        </section>
+
+        <section class="sec sec-diseno">
+          <h2 class="eyebrow">Diseño</h2>
+          <div class="group tpl-group m-more">
+            <div class="label-row"><span class="sub">Plantilla</span><span class="hint" id="tplHint">Simple</span></div>
+            <div class="templates" id="templates" role="radiogroup" aria-label="Plantilla"></div>
+            <input type="file" id="photoInput" accept="image/*" hidden />
+            <label class="field-brand" id="brandField" hidden>
+              <span class="sub">Marca (opcional)</span>
+              <input id="brand" type="text" placeholder="Iglesia Casa de Paz" autocomplete="off" maxlength="40" />
+            </label>
+          </div>
+
+          <div class="d-formats chips" data-formats></div>
+
+          <div class="swatches" id="swatches" role="radiogroup" aria-label="Estilo de color"></div>
+
+          <div class="font-chips m-only" id="fontChips"></div>
+
+          <div class="group fontsel-group m-more">
+            <div class="label-row"><span class="sub">Tipografía</span></div>
+            <div class="font-select">
+              <button class="field font-btn" id="fontBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
+                <span class="font-sample" id="fontSample">Aa</span>
+                <span class="font-value" id="fontValue">Cormorant Garamond</span>
+                <span data-icon="selector" data-size="16"></span>
+              </button>
+              <div class="font-pop" id="fontPop" hidden>
+                <div class="font-search">
+                  <span data-icon="search" data-size="16"></span>
+                  <input id="fontQ" type="text" placeholder="Buscar en Google Fonts…" aria-label="Buscar fuente" autocomplete="off" />
+                </div>
+                <div class="font-list" id="fontList" role="listbox"></div>
+                <p class="font-foot">Cualquier fuente de Google Fonts se carga antes de dibujar.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="align-border m-more">
+            <div class="group align-group">
+              <div class="label-row"><span class="sub">Alineación</span></div>
+              <div class="segmented" role="radiogroup" aria-label="Alineación">
+                <button type="button" role="radio" data-align="center" aria-label="Centrado" data-icon="alignCenter" data-size="16"></button>
+                <button type="button" role="radio" data-align="left" aria-label="Izquierda" data-icon="alignLeft" data-size="16"></button>
+              </div>
+            </div>
+            <div class="group border-group">
+              <div class="label-row"><span class="sub">Bordes</span><span class="hint" id="radiusHint">24 px</span></div>
+              <div class="range-row">
+                <span data-icon="square" data-size="14"></span>
+                <input type="range" id="radius" min="0" max="48" step="1" aria-label="Redondeo de bordes" />
+                <span data-icon="rounded" data-size="14"></span>
+              </div>
+            </div>
+          </div>
+
+          <button class="more-toggle m-only" id="moreToggle" type="button" aria-expanded="false">
+            <span>Texto, alineación y más opciones</span><span data-icon="chevronDown" data-size="18"></span>
+          </button>
+        </section>
+      </aside>
+    </main>
+
+    <!-- Vistas secundarias -->
+    <main class="view-alt" id="viewFavoritos" hidden>
+      <div class="alt-head">
+        <h1>Recientes y favoritos</h1>
+        <p>Las tarjetas que descargas o copias se guardan aquí, en este dispositivo.</p>
+      </div>
+      <div class="fav-grid" id="favGrid"></div>
+      <p class="empty" id="favEmpty">Todavía no hay tarjetas. Descarga o copia una y aparecerá aquí.</p>
+    </main>
+    <main class="view-alt" id="viewSeries" hidden>
+      <div class="alt-head">
+        <h1>Series <span class="badge">Nuevo</span></h1>
+        <p>Genera varias tarjetas a la vez para una serie de predicación, con el mismo estilo.</p>
+      </div>
+      <form class="series-form" id="seriesForm">
+        <label class="sub" for="seriesRefs">Escribe una cita por línea</label>
+        <textarea id="seriesRefs" rows="6" placeholder="Juan 3:16&#10;Romanos 8:28&#10;Salmos 23:1-4"></textarea>
+        <button class="btn btn-primary" type="submit"><span data-icon="download" data-size="18"></span>Descargar serie</button>
+        <p class="msg" id="seriesMsg" hidden></p>
+      </form>
+    </main>
+
+    <!-- Acciones fijas en móvil -->
+    <div class="m-actions">
+      <button class="btn btn-primary" data-act="download" type="button"><span data-icon="download" data-size="18"></span>Descargar</button>
+      <button class="sq-btn" data-act="copyImage" type="button" aria-label="Copiar imagen" data-icon="imageLg" data-size="20"></button>
+      <button class="sq-btn" data-act="share" type="button" aria-label="Compartir" data-icon="share" data-size="20"></button>
+    </div>
+
+    <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+    <script src="assets/js/icons.js"></script>
+    <script src="assets/js/bible.js"></script>
+    <script src="assets/js/card.js"></script>
+    <script src="assets/js/app.js"></script>
+  </body>
+</html>

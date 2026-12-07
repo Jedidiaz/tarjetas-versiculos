@@ -1,0 +1,231 @@
+/* Tokens y piezas compartidas — valores tomados de tarjetas-versiculos.pen */
+:root {
+  --bg: #f4f4f2;
+  --surface: #ffffff;
+  --border: #e2e2de;
+  --text: #161616;
+  --muted: #6f6f6b;
+  --faint: #9a9a95;
+  --soft: #f4f4f2;
+  --track: #d6d6d1;
+  --skeleton: #ececE8;
+  --primary: #161616;
+  --on-primary: #ffffff;
+  --accent: #b5654a;
+  --badge-bg: #f3e7e1;
+  --badge-fg: #9a4f36;
+  --danger: #b3261e;
+  --danger-bg: #fbeeec;
+  --danger-fg: #7a1c16;
+  --warn: #a1620b;
+  --warn-fg: #8a5308;
+  --ok: #9be3a8;
+  --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.1);
+  --shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.08);
+
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #141414;
+  --surface: #1c1c1b;
+  --border: #2e2e2c;
+  --text: #f3f3f1;
+  --muted: #9b9b98;
+  --faint: #6f6f6b;
+  --soft: #262625;
+  --track: #3a3a38;
+  --skeleton: #2a2a29;
+  --primary: #f3f3f1;
+  --on-primary: #161616;
+  --badge-bg: #3a2620;
+  --badge-fg: #e7a88f;
+  --danger: #f08b82;
+  --danger-bg: #3a1d1a;
+  --danger-fg: #f6c1bb;
+  --warn: #e0a24a;
+  --warn-fg: #e9b46a;
+  --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.4);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  touch-action: manipulation;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.ic {
+  display: block;
+  flex-shrink: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ----- Marca ----- */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--text);
+}
+.brand-tile {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: #161616;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+:root[data-theme="dark"] .brand-tile {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+.brand-tile .glyph {
+  position: absolute;
+  left: 9px;
+  top: -6px;
+  font: 600 46px/normal var(--serif);
+  color: #fff;
+}
+.brand-tile .line {
+  position: absolute;
+  left: 10px;
+  top: 25px;
+  width: 16px;
+  height: 1.5px;
+  background: rgba(255, 255, 255, 0.4);
+}
+.wordmark {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  white-space: nowrap;
+}
+.wordmark b {
+  font: 600 24px/24px var(--serif);
+}
+.wordmark i {
+  font: italic 400 24px/24px var(--serif);
+  color: var(--muted);
+}
+
+/* ----- Toast ----- */
+.toasts {
+  position: fixed;
+  left: 50%;
+  bottom: 32px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 100;
+  pointer-events: none;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 22px;
+  background: #161616;
+  color: #fff;
+  font-size: 14px;
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  animation: toast-in 260ms var(--ease-out) both;
+}
+:root[data-theme="dark"] .toast {
+  background: #2a2a29;
+}
+.toast .ic {
+  color: var(--ok);
+}
+.toast.out {
+  animation: toast-out 200ms var(--ease-out) both;
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+}
+@keyframes toast-out {
+  to {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}

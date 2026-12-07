@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Tarjetas de versículos · Versículos que se ven bien</title>
+    <meta name="description" content="Busca la cita, elige un estilo y descarga una tarjeta minimalista del versículo. Gratis, sin registro y en más de 1.500 traducciones." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content="Tarjetas de versículos" />
+    <meta property="og:description" content="Busca la cita, elige un estilo y descarga. Listo en 30 segundos." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/landing.css" />
+  </head>
+  <body class="landing">
+    <!-- Nav -->
+    <header class="nav">
+      <a class="brand" href="index.html" aria-label="Tarjetas de versículos, inicio">
+        <span class="brand-tile" aria-hidden="true"><span class="glyph">“</span><span class="line"></span></span>
+        <span class="wordmark"><b>Tarjetas</b><i>de versículos</i></span>
+      </a>
+      <a class="nav-cta" href="app.html">Crear tarjeta</a>
+    </header>
+
+    <main>
+      <!-- 1 · Hero con parallax en 3 capas -->
+      <section class="hero" id="hero">
+        <h1 class="headline">
+          <span class="rise" style="--i: 0">Versículos que</span>
+          <span class="headline-2 rise" style="--i: 1"><span>se</span><em>ven bien.</em></span>
+        </h1>
+        <p class="subhead rise" style="--i: 2">Busca la cita, elige un estilo y descarga. Listo en 30 segundos.</p>
+        <form class="pill-search rise" style="--i: 3" action="app.html" method="get" data-search>
+          <span data-icon="search" data-size="18"></span>
+          <label class="sr-only" for="heroQ">Escribe una cita bíblica</label>
+          <input id="heroQ" name="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="Prueba “Salmos 23”" data-typewriter />
+          <button type="submit">Crear</button>
+        </form>
+
+        <div class="parallax" id="parallax" aria-hidden="true">
+          <div class="layer" data-speed="0.4">
+            <div class="lc lc-luz rise-card" style="--i: 4; left: 40px; top: 120px; --r: -6deg">
+              <div class="lc-content">
+                <p class="lc-verse">Lámpara es á mis pies tu palabra, y lumbrera á mi camino.</p>
+                <i class="lc-div"></i><span class="lc-cite">Salmos 119:105 · R09</span>
+              </div>
+            </div>
+            <div class="lc lc-marco rise-card" style="--i: 8; left: 1030px; top: 140px; --r: 7deg">
+              <span class="lc-frame"></span>
+              <div class="lc-content" style="padding: 40px 52px 70px">
+                <p class="lc-verse">Mas buscad primeramente el reino de Dios y su justicia.</p>
+                <i class="lc-div"></i><span class="lc-cite">Mateo 6:33 · R09</span>
+              </div>
+              <span class="lc-logo"><span data-icon="logo" data-size="13"></span>Iglesia Casa de Paz</span>
+            </div>
+          </div>
+          <div class="layer" data-speed="0.7">
+            <div class="lc lc-arco rise-card" style="--i: 5; left: 300px; top: 70px; --r: 4deg">
+              <span class="lc-arch"></span>
+              <div class="lc-content" style="padding: 70px 80px 40px">
+                <p class="lc-verse">Estad quietos, y conoced que yo soy Dios.</p>
+                <i class="lc-div"></i><span class="lc-cite">Salmos 46:10 · R09</span>
+              </div>
+            </div>
+            <div class="lc lc-horizonte rise-card" style="--i: 7; left: 770px; top: 60px; --r: -4deg">
+              <span class="lc-sun"></span><span class="lc-horizon"></span>
+              <div class="lc-content lc-top" style="padding: 60px 46px 46px">
+                <p class="lc-verse" style="font-size: 27px; line-height: 35px">Nuevas son cada mañana; grande es tu fidelidad.</p>
+                <i class="lc-div"></i><span class="lc-cite">Lamentaciones 3:23 · R09</span>
+              </div>
+            </div>
+          </div>
+          <div class="layer" data-speed="1">
+            <div class="lc lc-comillas rise-card" style="--i: 6; left: 530px; top: 20px; --r: 0deg">
+              <span class="lc-quote">“</span>
+              <div class="lc-content">
+                <p class="lc-verse" style="font-size: 30px; line-height: 38px">Jehová es mi pastor; nada me faltará.</p>
+                <i class="lc-div"></i><span class="lc-cite">Salmos 23:1 · R09</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2 · Pasos (sticky) -->
+      <section class="steps" id="steps" aria-labelledby="stepsTitle">
+        <div class="steps-sticky">
+          <div class="steps-inner">
+            <div class="steps-list">
+              <h2 class="steps-kicker" id="stepsTitle">Lo que tardas en decir “amén”.</h2>
+              <ol class="steps-items">
+                <li class="step is-active" data-step="0">
+                  <span class="step-title">1. Busca</span>
+                  <span class="step-desc"><span>Escribe la cita como la dirías: “Juan 3:16” o “Sal 23”.</span></span>
+                </li>
+                <li class="step" data-step="1">
+                  <span class="step-title">2. Elige un estilo</span>
+                  <span class="step-desc"><span>Diez plantillas. El texto se acomoda solo.</span></span>
+                </li>
+                <li class="step" data-step="2">
+                  <span class="step-title">3. Comparte</span>
+                  <span class="step-desc"><span>Descarga el PNG o cópialo directo a WhatsApp.</span></span>
+                </li>
+              </ol>
+            </div>
+            <div class="steps-visual">
+              <div class="steps-card" id="stepsCard">
+                <div class="lc lc-simple is-on" data-tpl="simple">
+                  <div class="lc-content">
+                    <p class="lc-verse">Todo lo puedo en Cristo que me fortalece.</p>
+                    <i class="lc-div"></i><span class="lc-cite">Filipenses 4:13 · R09</span>
+                  </div>
+                </div>
+                <div class="lc lc-comillas" data-tpl="comillas">
+                  <span class="lc-quote">“</span>
+                  <div class="lc-content">
+                    <p class="lc-verse" style="font-size: 30px; line-height: 38px">Jehová es mi pastor; nada me faltará.</p>
+                    <i class="lc-div"></i><span class="lc-cite">Salmos 23:1 · R09</span>
+                  </div>
+                </div>
+                <div class="lc lc-arco" data-tpl="arco">
+                  <span class="lc-arch"></span>
+                  <div class="lc-content" style="padding: 70px 80px 40px">
+                    <p class="lc-verse">Estad quietos, y conoced que yo soy Dios.</p>
+                    <i class="lc-div"></i><span class="lc-cite">Salmos 46:10 · R09</span>
+                  </div>
+                </div>
+                <div class="lc lc-luz" data-tpl="luz">
+                  <div class="lc-content">
+                    <p class="lc-verse">Lámpara es á mis pies tu palabra, y lumbrera á mi camino.</p>
+                    <i class="lc-div"></i><span class="lc-cite">Salmos 119:105 · R09</span>
+                  </div>
+                </div>
+                <div class="lc lc-marco" data-tpl="marco">
+                  <span class="lc-frame"></span>
+                  <div class="lc-content" style="padding: 40px 52px 70px">
+                    <p class="lc-verse">Mas buscad primeramente el reino de Dios y su justicia.</p>
+                    <i class="lc-div"></i><span class="lc-cite">Mateo 6:33 · R09</span>
+                  </div>
+                  <span class="lc-logo"><span data-icon="logo" data-size="13"></span>Iglesia Casa de Paz</span>
+                </div>
+              </div>
+              <div class="pills" role="tablist" aria-label="Plantillas">
+                <button type="button" role="tab" data-pill="simple" aria-selected="true">Simple</button>
+                <button type="button" role="tab" data-pill="comillas" aria-selected="false">Comillas</button>
+                <button type="button" role="tab" data-pill="arco" aria-selected="false">Arco</button>
+                <button type="button" role="tab" data-pill="luz" aria-selected="false">Luz</button>
+                <button type="button" role="tab" data-pill="marco" aria-selected="false">Marco</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 · Plantillas: carrusel ligado al scroll -->
+      <section class="marquee" id="marquee" aria-labelledby="marqueeTitle">
+        <div class="marquee-head reveal">
+          <h2 id="marqueeTitle">Una para cada momento.</h2>
+          <p>Desliza para ver las plantillas.</p>
+        </div>
+        <div class="marquee-viewport">
+          <div class="marquee-row" id="marqueeRow">
+            <div class="lc lc-foto">
+              <span class="lc-photo"></span><span class="lc-veil"></span>
+              <div class="lc-content lc-bottom">
+                <p class="lc-verse">Alzaré mis ojos á los montes, de donde vendrá mi socorro.</p>
+                <i class="lc-div"></i><span class="lc-cite">Salmos 121:1 · R09</span>
+              </div>
+            </div>
+            <div class="lc lc-horizonte">
+              <span class="lc-sun"></span><span class="lc-horizon"></span>
+              <div class="lc-content lc-top" style="padding: 60px 46px 46px">
+                <p class="lc-verse" style="font-size: 27px; line-height: 35px">Nuevas son cada mañana; grande es tu fidelidad.</p>
+                <i class="lc-div"></i><span class="lc-cite">Lamentaciones 3:23 · R09</span>
+              </div>
+            </div>
+            <div class="lc lc-capitular">
+              <div class="lc-content lc-left" style="padding: 44px; gap: 18px">
+                <div class="lc-cap-row"><span class="lc-cap">T</span><p class="lc-verse">odo lo puedo en Cristo que me fortalece.</p></div>
+                <span class="lc-cite">Filipenses 4:13 · R09</span>
+              </div>
+            </div>
+            <div class="lc lc-luz">
+              <div class="lc-content">
+                <p class="lc-verse">Lámpara es á mis pies tu palabra, y lumbrera á mi camino.</p>
+                <i class="lc-div"></i><span class="lc-cite">Salmos 119:105 · R09</span>
+              </div>
+            </div>
+            <div class="lc lc-cita">
+              <span class="lc-bigref">3:16</span>
+              <div class="lc-content lc-left lc-top" style="padding: 50px 46px 46px">
+                <p class="lc-verse">Porque de tal manera amó Dios al mundo…</p>
+                <i class="lc-div"></i><span class="lc-cite">Juan 3:16 · R09</span>
+              </div>
+            </div>
+            <div class="lc lc-arco">
+              <span class="lc-arch"></span>
+              <div class="lc-content" style="padding: 70px 80px 40px">
+                <p class="lc-verse">Estad quietos, y conoced que yo soy Dios.</p>
+                <i class="lc-div"></i><span class="lc-cite">Salmos 46:10 · R09</span>
+              </div>
+            </div>
+            <div class="lc lc-comillas">
+              <span class="lc-quote">“</span>
+              <div class="lc-content">
+                <p class="lc-verse" style="font-size: 30px; line-height: 38px">Jehová es mi pastor; nada me faltará.</p>
+                <i class="lc-div"></i><span class="lc-cite">Salmos 23:1 · R09</span>
+              </div>
+            </div>
+            <div class="lc lc-marco">
+              <span class="lc-frame"></span>
+              <div class="lc-content" style="padding: 40px 52px 70px">
+                <p class="lc-verse">Mas buscad primeramente el reino de Dios y su justicia.</p>
+                <i class="lc-div"></i><span class="lc-cite">Mateo 6:33 · R09</span>
+              </div>
+              <span class="lc-logo"><span data-icon="logo" data-size="13"></span>Iglesia Casa de Paz</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 · Cita con foto en parallax -->
+      <section class="photo-quote" id="photoQuote" aria-label="Salmos 119:105">
+        <div class="pq-photo" id="pqPhoto" aria-hidden="true"></div>
+        <div class="pq-veil" id="pqVeil" aria-hidden="true"></div>
+        <blockquote class="pq-quote" id="pqQuote">“Lámpara es á mis pies tu palabra, y lumbrera á mi camino.”</blockquote>
+        <p class="pq-cite">Salmos 119:105 · R09</p>
+      </section>
+
+      <!-- 5 · Cierre -->
+      <section class="cta" id="cta">
+        <h2 class="cta-title reveal">Tu primera tarjeta, ahora.</h2>
+        <form class="pill-search reveal" style="--d: 80ms" action="app.html" method="get" data-search>
+          <span data-icon="search" data-size="18"></span>
+          <label class="sr-only" for="ctaQ">Escribe una cita bíblica</label>
+          <input id="ctaQ" name="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="Prueba “Salmos 23”" data-typewriter />
+          <button type="submit">Crear</button>
+        </form>
+        <p class="cta-note reveal" style="--d: 160ms">Gratis · Sin registro · 1.500 traducciones</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-top">
+        <div class="footer-about">
+          <a class="brand" href="index.html" aria-label="Tarjetas de versículos, inicio">
+            <span class="brand-tile" aria-hidden="true"><span class="glyph">“</span><span class="line"></span></span>
+            <span class="wordmark"><b>Tarjetas</b><i>de versículos</i></span>
+          </a>
+          <p class="footer-lede">Para el grupo, el devocional o el estado de esta noche. Gratis y sin registro.</p>
+          <p class="footer-privacy">Tus tarjetas y preferencias se guardan solo en tu navegador. No hay cuentas ni rastreo.</p>
+        </div>
+
+        <nav class="footer-cols" aria-label="Pie de página">
+          <div class="footer-col">
+            <h3>Crear</h3>
+            <ul>
+              <li><a href="app.html">Nueva tarjeta</a></li>
+              <li><a href="app.html?view=series">Series</a></li>
+              <li><a href="app.html?view=favoritos">Favoritos</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Versiones</h3>
+            <ul>
+              <li><a href="app.html?q=Juan%203%3A16">NTV</a></li>
+              <li><a href="app.html?q=Salmos%2023">RVR1960</a></li>
+              <li><a href="app.html?q=Filipenses%204%3A13">LBLA</a></li>
+              <li class="footer-more">y más de 1.500 traducciones</li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Fuentes</h3>
+            <ul>
+              <li><a href="https://bible.helloao.org/docs/" target="_blank" rel="noopener">Free Use Bible API</a></li>
+              <li><a href="https://bolls.life" target="_blank" rel="noopener">bolls.life</a></li>
+              <li><a href="https://unsplash.com" target="_blank" rel="noopener">Fotos de Unsplash</a></li>
+              <li><a href="https://fonts.google.com" target="_blank" rel="noopener">Google Fonts</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-legal">
+        <p>
+          Santa Biblia, Nueva Traducción Viviente © Tyndale House Foundation, 2010. Reina-Valera © 1960 Sociedades Bíblicas en
+          América Latina; © renovado 1988 Sociedades Bíblicas Unidas. La Biblia de las Américas © 1986, 1995, 1997 The Lockman
+          Foundation. Las demás versiones son de dominio público o licencia abierta.
+        </p>
+        <p class="footer-copy">© <span data-year>2026</span> Tarjetas de versículos</p>
+      </div>
+    </footer>
+
+    <script src="assets/js/icons.js"></script>
+    <script src="assets/js/landing.js"></script>
+  </body>
+</html>
